@@ -1,0 +1,132 @@
+{
+  "doctype": "DocType",
+  "name": "Subscription",
+  "module": "Confirra",
+  "autoname": "SUB-.#####",
+  "track_changes": 1,
+  "editable_grid": 1,
+  "fields": [
+       {
+      "fieldname": "disabled",
+      "label": "Disabled",
+      "fieldtype": "Check",
+      "default": 0
+    },
+    {
+      "fieldname": "users",
+      "label": "Users",
+      "fieldtype": "Link",
+      "options": "Confirra Users",
+      "reqd": 1
+    },
+    {
+      "fieldname":"user_name",
+      "label": "User Name",
+      "fieldtype": "Data",
+      "depends_on": "eval:doc.users",
+      "fetch_from": "users.username"
+    },
+    {
+      "fieldname": "plan",
+      "label": "Plan",
+      "fieldtype": "Link",
+      "options": "Plan",
+      "reqd": 1
+    },
+    {
+      "fieldname": "start_date",
+      "label": "Start Date",
+      "fieldtype": "Date",
+      "reqd": 1
+    },
+        {
+      "fieldname": "billing_interval",
+      "label": "Billing Interval",
+      "fieldtype": "Select",
+      "options": "Monthly\nYearly"
+    },
+    {
+      "fieldname": "price",
+      "label": "Subscription Price",
+      "fieldtype": "Currency",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stripe_customer_id",
+      "label": "Stripe Customer ID",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "stripe_subscription_id",
+      "label": "Stripe Subscription ID",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "stripe_status",
+      "label": "Stripe Status",
+      "fieldtype": "Select",
+      "options": "incomplete\nincomplete_expired\ntrialing\nactive\npast_due\ncanceled\nunpaid",
+      "read_only": 1
+    },
+    {
+      "fieldname": "stripe_schedule_status",
+      "label": "Stripe Schedule Status",
+      "fieldtype": "Select",
+      "options": "not_started\nactive\nreleased\ncompleted\ncanceled",
+      "read_only": 1
+    },
+    {
+      "fieldname": "billing_cycle_anchor",
+      "label": "Billing Cycle Anchor",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "stores_included",
+      "label": "Stores Included",
+      "fieldtype": "Int"
+    },
+    {
+      "fieldname": "stores_addon_qty",
+      "label": "Stores Add-on Qty",
+      "fieldtype": "Int",
+      "options":0
+    },
+  
+    {
+      "fieldname": "end_date",
+      "label": "End Date",
+      "fieldtype": "Date"
+    },
+    {
+      "fieldname": "trial_end_date",
+      "label": "Trial End Date",
+      "fieldtype": "Date",
+      "read_only": 1
+    },
+    {
+      "fieldname": "cancel_scheduled",
+      "label": "Cancel Scheduled",
+      "fieldtype": "Check",
+      "read_only": 1,
+      "default": 0
+    },
+    {
+      "fieldname": "last_stripe_sync",
+      "label": "Last Stripe Sync",
+      "fieldtype": "Datetime",
+      "read_only": 1
+    },
+    {
+      "fieldname":"stripe_payment_link",
+      "label": "Stripe Payment Link",
+      "fieldtype": "Small Text",
+      "read_only": 1
+    }
+  
+  ],
+  "permissions": [
+    { "role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1 }
+  ],
+  "sort_field": "start_date",
+  "sort_order": "DESC"
+}

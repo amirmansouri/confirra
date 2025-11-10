@@ -1,0 +1,77 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra WhatsApp Account",
+  "module": "Confirra",
+  "autoname": "WACC-.#####",
+  "custom": 0,
+  "track_changes": 1,
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "store",
+      "label": "Store",
+      "fieldtype": "Link",
+      "options": "Confirra Stores",
+      "reqd": 1
+    },
+    {
+      "fieldname": "phone_number_id",
+      "label": "Phone Number ID",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "access_token",
+      "label": "Access Token",
+      "fieldtype": "Text",
+      "reqd": 1
+    },
+    {
+      "fieldname": "expires_at",
+      "label": "Expires At",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "business_id",
+      "label": "Facebook Business ID",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "connected_at",
+      "label": "Connected At",
+      "fieldtype": "Datetime",
+      "default": "Now"
+    },
+    {
+      "fieldname": "is_active",
+      "label": "Is Active",
+      "fieldtype": "Check",
+      "default": "1"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "agency_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "store_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

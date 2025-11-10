@@ -1,0 +1,20 @@
+{
+  "doctype": "DocType",
+  "name": "Plan Price Tier",
+  "module": "Confirra",
+  "istable": 1,
+  "track_changes": 0,
+  "editable_grid": 1,
+  "fields": [
+    {"fieldname": "price_list", "label": "Price List", "fieldtype": "Select", "options": "Monthly\nYearly", "reqd": 1},
+    {"fieldname": "min_qty", "label": "Min Qty", "fieldtype": "Float", "reqd": 1, "default": 1},
+    {"fieldname": "max_qty", "label": "Max Qty", "fieldtype": "Float", "description": "0 or blank = unlimited"},
+    {"fieldname": "rate", "label": "Rate", "fieldtype": "Currency", "reqd": 1},
+    {"fieldname": "discount_percentage", "label": "Discount %", "fieldtype": "Percent", "default": 0},
+    {"fieldname": "discount_amount", "label": "Discount Amount", "fieldtype": "Currency", "default": 0},
+    {"fieldname": "range_label", "label": "Range Label", "fieldtype": "Data", "read_only": 1}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
+  ]
+}

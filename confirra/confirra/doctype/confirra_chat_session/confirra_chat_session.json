@@ -1,0 +1,67 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra Chat Session",
+  "module": "Confirra",
+  "autoname": "CHAT-.#####",
+  "custom": 0,
+  "track_changes": 1,
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "store",
+      "label": "Store",
+      "fieldtype": "Link",
+      "options": "Confirra Stores",
+      "reqd": 1
+    },
+    {
+      "fieldname": "user_phone",
+      "label": "User Phone Number",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "session_start",
+      "label": "Session Start",
+      "fieldtype": "Datetime",
+      "default": "Now"
+    },
+    {
+      "fieldname": "last_seen",
+      "label": "Last Seen",
+      "fieldtype": "Datetime"
+    },
+    {
+      "fieldname": "agent_mode",
+      "label": "Agent Mode",
+      "fieldtype": "Select",
+      "options": "faq\nsupport\nsales",
+      "default": "support"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+       {
+      "role": "agency_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "store_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

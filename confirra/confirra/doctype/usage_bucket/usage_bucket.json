@@ -1,0 +1,40 @@
+{
+  "doctype": "DocType",
+  "name": "Usage Bucket",
+  "module": "Confirra",
+  "autoname": "UB-.#####",
+  "track_changes": 1,
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "account",
+      "label": "Account",
+      "fieldtype": "Link",
+      "options": "Confirra Account",
+      "reqd": 1
+    },
+    {
+      "fieldname": "feature",
+      "label": "Feature",
+      "fieldtype": "Link",
+      "options": "PlanFeature",
+      "reqd": 1
+    },
+    {
+      "fieldname": "used_value",
+      "label": "Used Value",
+      "fieldtype": "Int",
+      "default": 0
+    },
+    {
+      "fieldname": "reset_date",
+      "label": "Reset Date",
+      "fieldtype": "Date"
+    }
+  ],
+  "permissions": [
+    { "role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1 }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

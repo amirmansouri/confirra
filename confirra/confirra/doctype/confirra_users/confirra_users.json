@@ -1,0 +1,101 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra Users",
+  "module": "Confirra",
+  "autoname": "CCLI-.#####",
+  "custom": 0,
+  "track_changes": 1,
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "type",
+      "label": "Type",
+      "fieldtype": "Select",
+      "options": "agency_owner\nstore_owner",
+      "reqd": 1
+    },
+    {
+      "fieldname": "username",
+      "label": "Full Name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "store_agency_name",
+      "label": "Store / Agency Name",
+      "fieldtype": "Data",
+      "reqd": 0,
+      "depends_on": "eval:doc.type!='agency_owner'",
+      "mandatory_depends_on": "eval:doc.type!='agency_owner'"
+    },
+    {
+      "fieldname": "email",
+      "label": "Email",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "password",
+      "label": "Password",
+      "fieldtype": "Password"
+    },
+    {
+      "fieldname": "status",
+      "label": "Status",
+      "fieldtype": "Select",
+      "options": "Active\nInactive\nPending",
+      "default": "Active"
+    },
+    {
+      "fieldname": "user_id",
+      "label": "Linked User",
+      "fieldtype": "Link",
+      "options": "User",
+      "read_only": 1
+    },
+    {
+      "fieldname": "number_store",
+      "label": "Number of Stores",
+      "fieldtype": "Int",
+      "default": "0",
+      "depends_on": "eval:doc.type=='agency_owner'",
+      "description": "Max number of stores allowed for this user"
+    },
+    {
+      "fieldname": "stores",
+      "label": "Stores",
+      "fieldtype": "Table",
+      "depends_on": "eval:doc.type=='agency_owner'",
+      "options": "Confirra User Store"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+        {
+      "role": "Guest",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "agency_owner",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "store_owner",
+      "read": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

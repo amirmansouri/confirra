@@ -1,0 +1,52 @@
+{
+  "doctype": "DocType",
+  "name": "Conversation Message",
+  "module": "Confirra",
+  "autoname": "CCM-.#####",
+  "custom": 0,
+  "track_changes": 1,
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "text",
+      "label": "Message Text",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "media_url",
+      "label": "Media URL",
+      "fieldtype": "Data"
+    },
+    {
+      "fieldname": "direction",
+      "label": "Direction",
+      "fieldtype": "Select",
+      "options": "Inbound\nOutbound"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+       {
+      "role": "agency_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "store_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

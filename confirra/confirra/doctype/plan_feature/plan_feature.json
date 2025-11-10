@@ -1,0 +1,27 @@
+{
+  "doctype": "DocType",
+  "name": "Plan Feature",
+  "module": "Confirra",
+  "autoname": "PF-.#####",
+  "track_changes": 1,
+  "fields": [
+    {
+      "fieldname": "plan",
+      "label": "Plan",
+      "fieldtype": "Link",
+      "options": "Plan",
+      "reqd": 1
+    },
+    {
+      "fieldname": "key",
+      "label": "Feature Key",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "limit",
+      "label": "Limit",
+      "fieldtype": "Int"
+    }
+  ]
+}

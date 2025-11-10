@@ -7,6 +7,27 @@ app_license = "mit"
 
 # Apps
 # ------------------
+after_install = ["confirra.confirra.install.after_install_or_migrate", "confirra.confirra.install.add_item_groups_if_not_exists", "confirra.confirra.install.add_item_subscriptions_if_not_exists"]
+after_migrate = ["confirra.confirra.install.after_install_or_migrate", "confirra.confirra.install.add_item_groups_if_not_exists", "confirra.confirra.install.add_item_subscriptions_if_not_exists"]
+
+
+doc_events = {
+    "Confirra Users": {
+        "after_insert": "confirra.confirra.doctype.confirra_users.confirra_users.create_or_update_user_for_client",
+        "on_update": "confirra.confirra.doctype.confirra_users.confirra_users.create_or_update_user_for_client",
+    }
+}
+
+# Automatically scaffold pricing rules when new Items under 'SaaS Plans' are created
+doc_events["Item"] = {
+    "after_insert": "confirra.confirra.events.item.after_insert",
+    "on_update": "confirra.confirra.events.item.after_insert",  # reuse same logic when item_group changes
+}
+
+patches = [
+    "confirra.confirra.patches.add_pricing_rules_qty_tiers",
+    "confirra.confirra.patches.add_pricing_rule_price_list",
+]
 
 # required_apps = []
 
@@ -26,7 +47,11 @@ app_license = "mit"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/confirra/css/confirra.css"
-# app_include_js = "/assets/confirra/js/confirra.js"
+# Ensure our Pricing Rule client script is always loaded on Desk
+# This avoids conflicts where ERPNext's own doctype_js mapping overrides ours.
+app_include_js = [
+    "/assets/confirra/js/pricing_rule.js",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/confirra/css/confirra.css"
@@ -43,7 +68,10 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+# Map client scripts for specific doctypes
+doctype_js = {
+    "Pricing Rule": "public/js/pricing_rule.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}

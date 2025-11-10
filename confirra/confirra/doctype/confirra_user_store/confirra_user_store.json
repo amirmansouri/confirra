@@ -1,0 +1,24 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra User Store",
+  "module": "Confirra",
+  "istable": 1,
+  "custom": 0,
+  "track_changes": 1,
+  "fields": [
+    {
+      "fieldname": "store_name",
+      "label": "Store Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "language",
+      "label": "Language",
+      "fieldtype": "Select",
+      "options": "fr\nen\nar",
+      "default": "en"
+    }
+  ]
+}

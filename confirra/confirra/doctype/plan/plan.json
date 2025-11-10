@@ -1,0 +1,62 @@
+{
+  "doctype": "DocType",
+  "name": "Plan",
+  "module": "Confirra",
+  "autoname": "PLN-.#####",
+  "title_field": "plan_name",
+  "track_changes": 1,
+  "editable_grid": 1,
+  "fields": [
+    {
+      "fieldname": "plan_name",
+      "label": "Plan Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "item_code",
+      "label": "Item",
+      "fieldtype": "Link",
+      "options": "Item",
+      "in_list_view": 0,
+      "reqd": 0
+    },
+    {
+      "fieldname": "description",
+      "label": "Description",
+      "fieldtype": "Small Text"
+    },
+    {
+      "fieldname": "pricing_tiers_section",
+      "label": "Pricing Tiers",
+      "fieldtype": "Section Break"
+    },
+    {
+      "fieldname": "price_tiers",
+      "label": "Price Tiers",
+      "fieldtype": "Table",
+      "options": "Plan Price Tier",
+      "read_only": 1
+    },
+    {
+      "fieldname": "trial_enabled",
+      "label": "Trial Enabled",
+      "fieldtype": "Check",
+      "default": "0"
+    },
+    {
+      "fieldname": "trial_days",
+      "label": "Trial Days",
+      "fieldtype": "Int",
+      "depends_on": "eval:doc.trial_enabled",
+      "default": "0",
+      "description": "Number of days for trial period"
+    }
+  ],
+  "permissions": [
+    { "role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1 }
+  ],
+  "sort_field": "plan_name",
+  "sort_order": "ASC"
+}

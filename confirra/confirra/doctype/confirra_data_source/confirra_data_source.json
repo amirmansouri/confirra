@@ -1,0 +1,44 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra Data Source",
+  "module": "Confirra",
+  "autoname": "DS-.#####",
+  "custom": 1,
+  "track_changes": 1,
+  "editable_grid": 0,
+  "fields": [
+  {
+    "fieldname": "store_id",
+    "fieldtype": "Link",
+    "label": "Store",
+    "options": "Confirra Stores",
+    "reqd": 1
+  },
+  {
+    "fieldname": "source_type",
+    "fieldtype": "Select",
+    "label": "Source Type",
+    "options": "\ndocs\nproducts\nchat\npdf",
+    "reqd": 1
+  },
+  {
+    "fieldname": "attachment",
+    "fieldtype": "Attach",
+    "label": "Attachment",
+    "description": "Upload file (PDF, DOCX, etc.)"
+  },
+  {
+    "fieldname": "source_url",
+    "fieldtype": "Data",
+    "label": "Source URL",
+    "description": "URL or source location"
+  }
+],
+  "permissions": [
+    { "role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1 },
+    { "role": "agency_owner", "read": 1, "write": 1, "create": 1 },
+    { "role": "store_owner", "read": 1 }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

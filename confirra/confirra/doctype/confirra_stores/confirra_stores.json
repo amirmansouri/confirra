@@ -1,0 +1,69 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra Stores",
+  "module": "Confirra",
+  "autoname": "STORE-.#####",
+  "custom": 0,
+  "track_changes": 1,
+  "editable_grid": 0,
+  "fields": [
+    {
+      "fieldname": "client",
+      "label": "Client",
+      "fieldtype": "Link",
+      "options": "Confirra Users",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "name_store",
+      "label": "Store Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "slug",
+      "label": "Slug (URL Identifier)",
+      "fieldtype": "Data",
+      "reqd": 0,
+      "unique": 1,
+      "description": "Auto-generated from store name if empty"
+    },
+    {
+      "fieldname": "language",
+      "label": "Language / Locale",
+      "fieldtype": "Select",
+      "options": "fr\nen\nar",
+      "default": "en"
+    },
+    {
+      "fieldname": "created_at",
+      "label": "Created At",
+      "fieldtype": "Datetime",
+      "default": "Now",
+      "read_only": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "agency_owner",
+      "read": 1,
+      "write": 1,
+      "create": 1
+    },
+    {
+      "role": "store_owner",
+      "read": 1
+    }
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

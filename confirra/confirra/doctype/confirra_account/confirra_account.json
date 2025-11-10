@@ -1,0 +1,43 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra Account",
+  "module": "Confirra",
+  "custom": 0,
+"istable": 0,
+  "track_changes": 1,
+  "editable_grid": 1,
+  "autoname": "CACC-.#####",
+  "fields": [
+    {
+      "fieldname": "account_name",
+      "label": "Account Name",
+      "fieldtype": "Data",
+      "reqd": 1
+    },
+    {
+      "fieldname": "owner_user",
+      "label": "Owner User",
+      "fieldtype": "Link",
+      "options": "User"
+    },
+    {
+      "fieldname": "subscription_link",
+      "label": "Subscription Link",
+      "fieldtype": "Data"
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {"role": "agency_owner", "read": 1, "write": 1, "create": 1},
+    {"role": "store_owner", "read": 1, "write": 1}
+     
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

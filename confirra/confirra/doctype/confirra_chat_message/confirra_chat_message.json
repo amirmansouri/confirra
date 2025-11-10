@@ -1,0 +1,73 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra Chat Message",
+  "module": "Confirra",
+  "autoname": "CHT-.#####",
+  "custom": 0,
+  "editable_grid": 0,
+  "track_changes": 1,
+  "fields": [
+    {
+      "fieldname": "chat_session_id",
+      "fieldtype": "Link",
+      "label": "Chat Session",
+    "options": "Confirra Chat Session",
+      "reqd": 1
+    },
+    {
+      "fieldname": "role",
+      "fieldtype": "Select",
+      "label": "Role",
+      "options": "user\nassistant\nsystem",
+      "reqd": 1
+    },
+    {
+      "fieldname": "message",
+      "fieldtype": "Text",
+      "label": "Message",
+      "reqd": 1,
+      "description": "Message text content"
+    },
+    {
+      "fieldname": "message_type",
+      "fieldtype": "Select",
+      "label": "Message Type",
+      "options": "Text\nAudio\nImage",
+      "default": "Text"
+    },
+    {
+      "fieldname": "vector_id",
+      "fieldtype": "Link",
+    "options": "Confirra Vector Index",
+      "label": "Vector ID"
+     
+    },
+    {
+      "fieldname": "is_memory",
+      "fieldtype": "Check",
+      "label": "Is Memory",
+      "default": 0,
+      "description": "If checked, message is stored as part of permanent memory"
+    }
+     
+  ],
+  "permissions": [
+    { "role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1 },
+       {
+      "role": "agency_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    },
+    {
+      "role": "store_owner",
+       "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+  ],
+   "sort_field": "modified",
+  "sort_order": "DESC"
+}
