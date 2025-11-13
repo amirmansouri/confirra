@@ -1,0 +1,15 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra Coexistence Status",
+  "module": "Confirra",
+  "autoname": "CONFCOEX-.####",
+  "fields": [
+    {"fieldname": "phone_number_id", "fieldtype": "Data", "label": "Phone Number ID"},
+    {"fieldname": "coexistence_enabled", "fieldtype": "Check", "label": "Coexistence Enabled"},
+    {"fieldname": "last_check_at", "fieldtype": "Datetime", "label": "Last Check At"},
+    {"fieldname": "notes", "fieldtype": "Small Text", "label": "Notes"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
+  ]
+}

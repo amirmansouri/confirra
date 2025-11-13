@@ -20,6 +20,12 @@ This app uses `pre-commit` for code formatting and linting. Please [install pre-
 cd apps/confirra
 pre-commit install
 ```
+### webhooks
+### https://02b642ae5215.ngrok-free.app/api/method/confirra.confirra.doctype.confirra_vip.confirra_vip.stripe_vip_webhook
+
+### https://99001c22c344.ngrok-free.app/api/method/confirra.confirra.api.stripe_webhook.handle
+
+
 
 Pre-commit is configured to use the following tools for checking and formatting your code:
 

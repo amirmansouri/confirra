@@ -1,0 +1,16 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra WhatsApp Webhook Config",
+  "module": "Confirra",
+  "autoname": "CONFWHC-.####",
+  "fields": [
+    {"fieldname": "waba_id", "fieldtype": "Data", "label": "WABA ID"},
+    {"fieldname": "app_id", "fieldtype": "Data", "label": "App ID"},
+    {"fieldname": "verify_token", "fieldtype": "Password", "label": "Verify Token"},
+    {"fieldname": "callback_url", "fieldtype": "Data", "label": "Callback URL"},
+    {"fieldname": "status", "fieldtype": "Select", "label": "Status", "options": "Active\nInactive\nError"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
+  ]
+}

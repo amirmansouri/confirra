@@ -71,6 +71,8 @@ app_include_js = [
 # Map client scripts for specific doctypes
 doctype_js = {
     "Pricing Rule": "public/js/pricing_rule.js",
+    # Ensure VIP client script loads even if auto-discovery misses it
+    "Confirra VIP": "confirra/doctype/confirra_vip/confirra_vip.js",
 }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -160,6 +162,16 @@ doctype_js = {
 # override_doctype_class = {
 # 	"ToDo": "custom_app.overrides.CustomToDo"
 # }
+
+# Make sure our Python controller methods (e.g., after_insert) run for Confirra VIP
+override_doctype_class = {
+    "Confirra VIP": "confirra.confirra.doctype.confirra_vip.confirra_vip.ConfirraVIP",
+}
+
+# As a fallback, also wire after_insert via doc_events to guarantee Stripe link generation
+doc_events["Confirra VIP"] = {
+    "after_insert": "confirra.confirra.doctype.confirra_vip.confirra_vip.vip_after_insert",
+}
 
 # Document Events
 # ---------------

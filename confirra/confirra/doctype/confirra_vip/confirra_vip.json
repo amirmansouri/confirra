@@ -1,0 +1,94 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra VIP",
+  "module": "Confirra",
+  "autoname": "VIP-.#####",
+  "custom": 1,
+  "track_changes": 1,
+  "editable_grid": 0,
+"fields": [
+    {
+      "fieldname": "full_name",
+      "label": "Full Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "email",
+      "label": "Email",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "options": "Email",
+      "in_list_view": 1,
+      "unique": 1
+    },
+    {
+      "fieldname": "phone",
+      "label": "Phone",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "business_name",
+      "label": "Business Name",
+      "fieldtype": "Data",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "business_level",
+      "label": "Business Level",
+      "fieldtype": "Select",
+      "options": "Startup(1-10 employees)\nSmall Business(11-50 employees)\nMedium Business(51-200 employees)\nEnterprise(200+ employees)",
+      "reqd": 1,
+      "in_list_view": 1
+    },
+    {
+      "fieldname": "whatsapp_number",
+      "label": "WhatsApp Number (Optional)",
+      "fieldtype": "Data",
+      "in_list_view": 0
+    },
+    {
+      "fieldname": "monthly_revenue",
+      "label": "Monthly Revenue (Optional)",
+      "fieldtype": "Currency",
+      "in_list_view": 0
+    },
+    {
+      "fieldname": "vip_reason",
+      "label": "Why do you want to be a VIP tester?",
+      "fieldtype": "Small Text",
+      "in_list_view": 0
+    },
+    {
+      "fieldname": "stripe_payment_link",
+      "label": "Stripe Payment Link",
+      "fieldtype": "Data",
+      "read_only": 1
+    },
+    {
+      "fieldname": "payment_status",
+      "label": "Payment Status",
+      "fieldtype": "Select",
+      "options": "Pending\nPaid\nFailed",
+      "default": "Pending",
+      "read_only": 1,
+      "in_list_view": 1
+    }
+  ],
+  "permissions": [
+    {
+      "role": "System Manager",
+      "read": 1,
+      "write": 1,
+      "create": 1,
+      "delete": 1
+    }
+     
+  ],
+  "sort_field": "modified",
+  "sort_order": "DESC"
+}

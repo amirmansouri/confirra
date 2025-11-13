@@ -1,0 +1,20 @@
+{
+  "doctype": "DocType",
+  "name": "Confirra OAuth Integration",
+  "module": "Confirra",
+  "custom": 0,
+  "autoname": "CONFOAI-.####",
+  "fields": [
+    {"fieldname": "account_id", "fieldtype": "Data", "label": "Account ID"},
+    {"fieldname": "meta_app_id", "fieldtype": "Data", "label": "Meta App ID"},
+    {"fieldname": "meta_user_id", "fieldtype": "Data", "label": "Meta User ID"},
+    {"fieldname": "access_token", "fieldtype": "Password", "label": "Access Token"},
+    {"fieldname": "token_type", "fieldtype": "Data", "label": "Token Type"},
+    {"fieldname": "expires_at", "fieldtype": "Datetime", "label": "Expires At"},
+    {"fieldname": "scopes", "fieldtype": "Small Text", "label": "Scopes"},
+    {"fieldname": "refresh_token", "fieldtype": "Password", "label": "Refresh Token"}
+  ],
+  "permissions": [
+    {"role": "System Manager", "read": 1, "write": 1, "create": 1, "delete": 1}
+  ]
+}
